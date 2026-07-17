@@ -1,0 +1,11 @@
+{
+  "name": "inbrain-prediction-terminal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "inbrain prediction terminal — type a query, the brain answers. Live prediction markets, real on-chain prices, on Robinhood Chain.",
+  "type": "module",
+  "scripts": {
+    "start": "bun server.ts",
+    "dev": "bun --watch server.ts"
+  }
+}

@@ -42,6 +42,9 @@ test/fixtures/pglite-snapshot.version
 # Private brain reports — never check these in
 reports/network-intelligence/
 
+# Website (deployed directly to server, never pushed to GitHub)
+web/
+
 # Prediction data (local runtime only)
 predictions/signals/
 predictions/resolutions/

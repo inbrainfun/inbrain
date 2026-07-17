@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>inbrain — prediction terminal</title>
+  <meta name="description" content="inbrain prediction terminal — type a query, the brain answers. Live prediction markets, real on-chain prices, on Robinhood Chain." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/terminal.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/"><span class="brand-name">inbrain</span> <span class="brand-tag mono">prediction terminal</span></a>
+    <div class="nav-right">
+      <button class="nav-wallet mono" id="nav-wallet" type="button">Connect Wallet</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="terminal">
+      <div class="sec-label mono">PREDICTION TERMINAL · on Robinhood Chain</div>
+      <h2>type a query. the brain answers.</h2>
+      <p class="term-lede mono">live markets · real on-chain prices · not a mockup</p>
+
+      <div class="rh" id="rh">
+        <!-- command bar -->
+        <div class="rh-cmd">
+          <span class="rh-caret mono">›</span>
+          <input id="rh-input" class="rh-input mono" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="ask the brain — e.g. bitcoin 150k, trump, fed rate cut, ethereum etf" />
+          <button id="rh-run" class="rh-run mono" type="button">query ↵</button>
+        </div>
+        <div class="rh-chips mono" id="rh-chips"></div>
+
+        <!-- three-panel legend layout -->
+        <div class="rh-grid" id="rh-grid">
+          <!-- left: the brain -->
+          <aside class="rh-panel rh-brain">
+            <div class="rh-phead mono"><span class="rh-dot"></span>THE BRAIN · READ</div>
+            <div class="rh-vs-k mono">calibrated consensus</div>
+            <div class="rh-vs-v grad mono" id="rh-brain">—</div>
+            <div class="rh-conf">
+              <div class="rh-conf-head mono"><span>confidence</span><b id="rh-conf-lbl">—</b></div>
+              <div class="rh-conf-bar"><i id="rh-conf-fill"></i></div>
+            </div>
+            <div class="rh-reason mono" id="rh-reason"></div>
+            <div class="rh-basenote mono">crowd price = base rate. inbrain's edge is <b>memory</b> — recall of similar past events — not out-guessing the tape.</div>
+          </aside>
+
+          <!-- center: market + chart -->
+          <div class="rh-panel rh-center">
+            <div class="rh-mhead">
+              <div class="rh-plat mono"><span class="rh-poly">◆</span> polymarket · live</div>
+              <a class="rh-open mono" id="rh-open" href="#" target="_blank" rel="noopener">open ↗</a>
+            </div>
+            <div class="rh-q" id="rh-q">select a market</div>
+            <div class="rh-price-row">
+              <div class="rh-price mono" id="rh-price">—</div>
+              <div class="rh-chg mono" id="rh-chg"></div>
+            </div>
+            <div class="rh-chart-wrap">
+              <canvas id="rh-chart"></canvas>
+              <div class="rh-chart-empty mono" id="rh-chart-empty">awaiting signal…</div>
+            </div>
+            <div class="rh-range mono" id="rh-range">
+              <button data-iv="1d">1D</button>
+              <button data-iv="1w" class="on">1W</button>
+              <button data-iv="1m">1M</button>
+              <button data-iv="max">ALL</button>
+            </div>
+          </div>
+
+          <!-- right: order ticket -->
+          <aside class="rh-panel rh-ticket">
+            <div class="rh-phead mono">ORDER TICKET <span class="rh-paper mono">testnet</span></div>
+            <div class="rh-side">
+              <button class="rh-side-btn yes on" data-side="yes" id="rh-yes">YES</button>
+              <button class="rh-side-btn no" data-side="no" id="rh-no">NO</button>
+            </div>
+            <label class="rh-field mono">amount (USDC)
+              <input id="rh-amt" class="rh-amt mono" type="number" min="1" step="1" value="100" />
+            </label>
+            <div class="rh-calc">
+              <div class="rh-calc-row mono"><span>avg price</span><b id="rh-avg">—</b></div>
+              <div class="rh-calc-row mono"><span>est. shares</span><b id="rh-shares">—</b></div>
+              <div class="rh-calc-row mono"><span>payout if win</span><b id="rh-payout" class="pos">—</b></div>
+              <div class="rh-calc-row mono"><span>potential return</span><b id="rh-return" class="pos">—</b></div>
+            </div>
+            <button class="rh-place mono" id="rh-place" type="button">connect wallet</button>
+            <div class="rh-note mono" id="rh-note">robinhood testnet · no real funds · wallet-signed</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>inbrain © 2026</span>
+    <span>·</span>
+    <a href="https://github.com/inbrainfun/inbrain" target="_blank" rel="noopener">github</a>
+    <span>·</span>
+    <a href="https://x.com/inbrain_fun" target="_blank" rel="noopener">x</a>
+  </footer>
+
+  <script src="/terminal.js"></script>
+</body>
+</html>
